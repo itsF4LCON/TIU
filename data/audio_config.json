@@ -1,0 +1,21 @@
+{
+  "bpm": 87.5,
+  "song_path": "res://audio/music_mainost_Jimmy_Kobaine.wav",
+  "menu_music_path": "res://audio/menu_music.mp3",
+  "end_music_path": "res://audio/menu_music.mp3",
+  "amp_explode_path": "res://audio/explosion.mp3",
+  "countdown_path": "res://audio/countdown.mp3",
+  "oops_path": "res://audio/oops.mp3",
+  "bedtime_path": "res://audio/oh noo bedtime.mp3",
+  "start_sfx_path": "res://audio/start.mp3",
+  "click_paths": [
+    "res://audio/click1.mp3",
+    "res://audio/click2.mp3"
+  ],
+  "innocent_voice_paths": [
+    "res://audio/yes words.mp3",
+    "res://audio/good book.mp3",
+    "res://audio/im not build for this.mp3"
+  ],
+  "chart_path": "res://data/chart.json"
+}

@@ -1,0 +1,986 @@
+[gd_scene format=3 uid="uid://d3p823beonx67"]
+
+[ext_resource type="Script" uid="uid://bgu06ukrp1pib" path="res://scripts/Main.gd" id="1_x7k2m"]
+[ext_resource type="PackedScene" uid="uid://bmvygq06pglp2" path="res://scenes/Basement.tscn" id="2_p4n9q"]
+[ext_resource type="Script" uid="uid://u28uelj1cnb3" path="res://scripts/AudioManager.gd" id="3_m6v3r"]
+[ext_resource type="Script" uid="uid://33t8626joiib" path="res://scripts/EscalationTable.gd" id="4_w2c8t"]
+[ext_resource type="Script" uid="uid://dg0055tsigft5" path="res://scripts/NoteChart.gd" id="5_h9j4k"]
+[ext_resource type="Texture2D" uid="uid://cowmk3cv7laoh" path="res://art/startspage.png" id="6_r5y2n"]
+[ext_resource type="Texture2D" uid="uid://canfjrftxbeh0" path="res://art/tutorial.png" id="7_d3b8p"]
+[ext_resource type="Texture2D" uid="uid://c65ecsmuje8bx" path="res://art/end_screen.png" id="8_f7q4w"]
+[ext_resource type="Texture2D" uid="uid://cxm1en8w8u1ob" path="res://art/fail.png" id="9_k2t6v"]
+[ext_resource type="Texture2D" uid="uid://8bjfun8ve3d8" path="res://art/note.png" id="10_c8m4r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a9m4k"]
+atlas = ExtResource("6_r5y2n")
+region = Rect2(0, 0, 1294, 728)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e3p7x"]
+atlas = ExtResource("6_r5y2n")
+region = Rect2(0, 728, 1294, 728)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u6n2v"]
+atlas = ExtResource("7_d3b8p")
+region = Rect2(0, 0, 1024, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_z8w5q"]
+atlas = ExtResource("7_d3b8p")
+region = Rect2(1024, 0, 1024, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4c9r"]
+atlas = ExtResource("7_d3b8p")
+region = Rect2(2048, 0, 1024, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7b3t"]
+atlas = ExtResource("8_f7q4w")
+region = Rect2(0, 0, 1024, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2k6m"]
+atlas = ExtResource("8_f7q4w")
+region = Rect2(0, 576, 1024, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n9x4p"]
+atlas = ExtResource("8_f7q4w")
+region = Rect2(0, 1152, 1024, 576)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v7k3n"]
+bg_color = Color(0.05, 0.05, 0.08, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05, 0.05, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m5p8j"]
+bg_color = Color(0.16, 0.16, 0.22, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05, 0.05, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d4f6q"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05, 0.05, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g2s9w"]
+bg_color = Color(0.9, 0.9, 0.94, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05, 0.05, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q7m3k"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n4v8p"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c2x9r"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b8k4m"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t9r2x"]
+bg_color = Color(0, 0, 0, 0.3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h3p7v"]
+bg_color = Color(0, 0, 0, 0.16)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y5n8c"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 1, 1, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.05, 0.05, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r8c2t"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0.98)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.05, 0.05, 0.08, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w4x7k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k3q9b"]
+bg_color = Color(1, 1, 1, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05, 0.05, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p6m2v"]
+bg_color = Color(0.05, 0.05, 0.08, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05, 0.05, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f9t4n"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.05, 0.05, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x2h8c"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.05, 0.05, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s5j7r"]
+bg_color = Color(0.05, 0.05, 0.08, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.05, 0.05, 0.08, 1)
+
+[node name="Main" type="Node" unique_id=1153194024]
+script = ExtResource("1_x7k2m")
+title_frames = Array[Texture2D]([SubResource("AtlasTexture_a9m4k"), SubResource("AtlasTexture_e3p7x")])
+tutorial_frames = Array[Texture2D]([SubResource("AtlasTexture_u6n2v"), SubResource("AtlasTexture_z8w5q"), SubResource("AtlasTexture_l4c9r")])
+end_frames = Array[Texture2D]([SubResource("AtlasTexture_i7b3t"), SubResource("AtlasTexture_o2k6m"), SubResource("AtlasTexture_n9x4p")])
+diff_style_selected_normal = SubResource("StyleBoxFlat_v7k3n")
+diff_style_selected_hover = SubResource("StyleBoxFlat_m5p8j")
+diff_style_unselected_normal = SubResource("StyleBoxFlat_d4f6q")
+diff_style_unselected_hover = SubResource("StyleBoxFlat_g2s9w")
+
+[node name="World" type="Node2D" parent="." unique_id=998113045]
+
+[node name="Basement" parent="World" unique_id=187202671 instance=ExtResource("2_p4n9q")]
+
+[node name="AudioManager" type="Node" parent="." unique_id=438685160]
+script = ExtResource("3_m6v3r")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="AudioManager" unique_id=1492038471]
+
+[node name="BgmPlayer" type="AudioStreamPlayer" parent="AudioManager" unique_id=385910264]
+
+[node name="SfxPlayer" type="AudioStreamPlayer" parent="AudioManager" unique_id=1928473056]
+
+[node name="EscalationTable" type="Node" parent="." unique_id=1072930432]
+script = ExtResource("4_w2c8t")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1747995779]
+
+[node name="HUD" type="Control" parent="CanvasLayer" unique_id=1072489028]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CrankPrompt" type="Label" parent="CanvasLayer/HUD" unique_id=1736631874]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -240.0
+offset_top = 20.0
+offset_right = 240.0
+offset_bottom = 72.0
+grow_horizontal = 2
+pivot_offset = Vector2(240, 26)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_q7m3k")
+text = "[SPACE] CRANK IT UP!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CheckVignette" type="ColorRect" parent="CanvasLayer/HUD" unique_id=2054154051]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.2, 0.1, 0.22)
+
+[node name="CheckBanner" type="Panel" parent="CanvasLayer/HUD" unique_id=557991165]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -350.0
+offset_top = 18.0
+offset_right = 350.0
+offset_bottom = 110.0
+grow_horizontal = 2
+pivot_offset = Vector2(350, 46)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_q7m3k")
+
+[node name="CheckLabel" type="Label" parent="CanvasLayer/HUD/CheckBanner" unique_id=962801601]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 14.0
+offset_top = 8.0
+offset_right = -14.0
+offset_bottom = 54.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "!! FOOTSTEPS — HOLD [SHIFT] !!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CheckBar" type="ProgressBar" parent="CanvasLayer/HUD/CheckBanner" unique_id=393574753]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -28.0
+offset_right = -20.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_n4v8p")
+theme_override_styles/fill = SubResource("StyleBoxFlat_c2x9r")
+show_percentage = false
+
+[node name="InnocentBubble" type="Label" parent="CanvasLayer/HUD" unique_id=457844048]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 40.0
+offset_top = -36.0
+offset_right = 360.0
+offset_bottom = 28.0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "hhm yes words."
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="NoteChart" type="Control" parent="CanvasLayer" unique_id=878223883]
+layout_mode = 3
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -86.0
+offset_bottom = 86.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_h9j4k")
+note_texture = ExtResource("10_c8m4r")
+
+[node name="MashOverlay" type="Panel" parent="CanvasLayer" unique_id=1439948287]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 80.0
+offset_top = 16.0
+offset_right = -80.0
+offset_bottom = 128.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_q7m3k")
+
+[node name="MashLabel" type="Label" parent="CanvasLayer/MashOverlay" unique_id=1119891583]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 10.0
+offset_bottom = 54.0
+grow_horizontal = 2
+pivot_offset = Vector2(432, 22)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "MASH [SPACE] TO SNAP PAST 10!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MashBar" type="ProgressBar" parent="CanvasLayer/MashOverlay" unique_id=2104531514]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = 10.0
+offset_right = 320.0
+offset_bottom = 42.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_n4v8p")
+theme_override_styles/fill = SubResource("StyleBoxFlat_c2x9r")
+show_percentage = false
+
+[node name="TutorialOverlay" type="ColorRect" parent="CanvasLayer" unique_id=2001775912]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TutorialArt" type="TextureRect" parent="CanvasLayer/TutorialOverlay" unique_id=1047607461]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_u6n2v")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleOverlay" type="ColorRect" parent="CanvasLayer" unique_id=1000836867]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleArt" type="TextureRect" parent="CanvasLayer/TitleOverlay" unique_id=1535581786]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_a9m4k")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StartButton" type="Button" parent="CanvasLayer/TitleOverlay" unique_id=1980903564]
+layout_mode = 0
+offset_left = 166.0
+offset_top = 476.0
+offset_right = 307.0
+offset_bottom = 546.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_b8k4m")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t9r2x")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h3p7v")
+theme_override_styles/focus = SubResource("StyleBoxFlat_b8k4m")
+
+[node name="AlbumShoutoutButton" type="Button" parent="CanvasLayer/TitleOverlay" unique_id=619482735]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 547.0
+offset_right = 374.0
+offset_bottom = 574.0
+tooltip_text = "Listen to 'Im The Fish In A Tank' by dosenboden on SoundCloud"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_b8k4m")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t9r2x")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h3p7v")
+theme_override_styles/focus = SubResource("StyleBoxFlat_b8k4m")
+
+[node name="DifficultyPanel" type="PanelContainer" parent="CanvasLayer/TitleOverlay" unique_id=1840295713]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -316.0
+offset_top = -114.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_y5n8c")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/TitleOverlay/DifficultyPanel" unique_id=295184607]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderLabel" type="Label" parent="CanvasLayer/TitleOverlay/DifficultyPanel/VBoxContainer" unique_id=1374920581]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_font_sizes/font_size = 13
+text = "DIFFICULTY"
+horizontal_alignment = 1
+
+[node name="ButtonsRow" type="HBoxContainer" parent="CanvasLayer/TitleOverlay/DifficultyPanel/VBoxContainer" unique_id=802941653]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="EasyButton" type="Button" parent="CanvasLayer/TitleOverlay/DifficultyPanel/VBoxContainer/ButtonsRow" unique_id=1658392047]
+custom_minimum_size = Vector2(82, 30)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_d4f6q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_g2s9w")
+theme_override_styles/hover = SubResource("StyleBoxFlat_g2s9w")
+theme_override_styles/focus = SubResource("StyleBoxFlat_d4f6q")
+text = "EASY"
+
+[node name="NormalButton" type="Button" parent="CanvasLayer/TitleOverlay/DifficultyPanel/VBoxContainer/ButtonsRow" unique_id=471920836]
+custom_minimum_size = Vector2(82, 30)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_v7k3n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_m5p8j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_m5p8j")
+theme_override_styles/focus = SubResource("StyleBoxFlat_v7k3n")
+text = "NORMAL"
+
+[node name="HardButton" type="Button" parent="CanvasLayer/TitleOverlay/DifficultyPanel/VBoxContainer/ButtonsRow" unique_id=1920583741]
+custom_minimum_size = Vector2(82, 30)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_d4f6q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_g2s9w")
+theme_override_styles/hover = SubResource("StyleBoxFlat_g2s9w")
+theme_override_styles/focus = SubResource("StyleBoxFlat_d4f6q")
+text = "HARD"
+
+[node name="DescLabel" type="Label" parent="CanvasLayer/TitleOverlay/DifficultyPanel/VBoxContainer" unique_id=739205814]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.28, 0.34, 1)
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+
+[node name="FlashRect" type="ColorRect" parent="CanvasLayer" unique_id=933512686]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="OopsLabel" type="Label" parent="CanvasLayer" unique_id=1737382681]
+visible = false
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 110.0
+offset_top = -36.0
+offset_right = 330.0
+offset_bottom = 28.0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "..oops"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="CountdownLabel" type="Label" parent="CanvasLayer" unique_id=1298890562]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -60.0
+offset_right = 220.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(220, 60)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 76
+text = "Ready?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndingOverlay" type="ColorRect" parent="CanvasLayer" unique_id=854130103]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="EndArt" type="TextureRect" parent="CanvasLayer/EndingOverlay" unique_id=1652310885]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_i7b3t")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScoreBox" type="VBoxContainer" parent="CanvasLayer/EndingOverlay" unique_id=1178408851]
+visible = false
+layout_mode = 0
+offset_left = 248.0
+offset_top = 152.0
+offset_right = 786.0
+offset_bottom = 392.0
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="ScoreTitle" type="Label" parent="CanvasLayer/EndingOverlay/ScoreBox" unique_id=420289274]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
+theme_override_font_sizes/font_size = 20
+text = "SCORE"
+horizontal_alignment = 1
+
+[node name="ScoreValue" type="Label" parent="CanvasLayer/EndingOverlay/ScoreBox" unique_id=308997860]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="CanvasLayer/EndingOverlay/ScoreBox" unique_id=2067515133]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.15, 0.15, 1)
+theme_override_font_sizes/font_size = 20
+text = "HITS 0   •   MISSES 0   •   BUSTED 0   •   0:00"
+horizontal_alignment = 1
+
+[node name="BestRecordLabel" type="Label" parent="CanvasLayer/EndingOverlay/ScoreBox" unique_id=1493028571]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.18, 0.22, 1)
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+
+[node name="ReplayButton" type="Button" parent="CanvasLayer/EndingOverlay" unique_id=1888299852]
+layout_mode = 0
+offset_left = 835.0
+offset_top = 283.0
+offset_right = 923.0
+offset_bottom = 399.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_b8k4m")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t9r2x")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h3p7v")
+theme_override_styles/focus = SubResource("StyleBoxFlat_b8k4m")
+
+[node name="RankBadgeHolder" type="Control" parent="CanvasLayer/EndingOverlay" unique_id=583920146]
+visible = false
+layout_mode = 0
+offset_left = 38.0
+offset_top = 195.0
+offset_right = 198.0
+offset_bottom = 355.0
+mouse_filter = 2
+
+[node name="RankTexture" type="TextureRect" parent="CanvasLayer/EndingOverlay/RankBadgeHolder" unique_id=1740295813]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RankFallbackLabel" type="Label" parent="CanvasLayer/EndingOverlay/RankBadgeHolder" unique_id=291847506]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_font_sizes/font_size = 96
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OstShoutoutPopup" type="PanelContainer" parent="CanvasLayer" unique_id=1269405837]
+visible = false
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_top = 18.0
+offset_right = 210.0
+offset_bottom = 114.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r8c2t")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/OstShoutoutPopup" unique_id=947182053]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="TagLabel" type="Label" parent="CanvasLayer/OstShoutoutPopup/VBoxContainer" unique_id=1603849275]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.32, 0.32, 0.38, 1)
+theme_override_font_sizes/font_size = 12
+text = "NOW PLAYING | MAIN OST"
+horizontal_alignment = 1
+
+[node name="ArtistLabel" type="Label" parent="CanvasLayer/OstShoutoutPopup/VBoxContainer" unique_id=418295073]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_font_sizes/font_size = 22
+text = "MUSIC BY JIMMY KOBAINE"
+horizontal_alignment = 1
+
+[node name="LinkButton" type="Button" parent="CanvasLayer/OstShoutoutPopup/VBoxContainer" unique_id=1895720461]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.95, 0.35, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxEmpty_w4x7k")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_w4x7k")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_w4x7k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_w4x7k")
+text = "soundcloud.com/immyobaine"
+
+[node name="MenuButton" type="Button" parent="CanvasLayer" unique_id=752910483]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -88.0
+offset_top = 12.0
+offset_right = -14.0
+offset_bottom = 44.0
+grow_horizontal = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_k3q9b")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_p6m2v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_p6m2v")
+text = "MENU"
+
+[node name="PauseOverlay" type="ColorRect" parent="CanvasLayer" unique_id=1538294061]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.68)
+
+[node name="PauseBox" type="Panel" parent="CanvasLayer/PauseOverlay" unique_id=309481725]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -235.0
+offset_top = -268.0
+offset_right = 235.0
+offset_bottom = 268.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_f9t4n")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PauseOverlay/PauseBox" unique_id=1947205836]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = 16.0
+offset_right = -28.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="PauseTitleLabel" type="Label" parent="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer" unique_id=628491037]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_font_sizes/font_size = 32
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="VolumeLabel" type="Label" parent="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer" unique_id=1405928371]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_font_sizes/font_size = 16
+text = "VOLUME: 100%"
+horizontal_alignment = 1
+
+[node name="VolumeSlider" type="HSlider" parent="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer" unique_id=837291046]
+custom_minimum_size = Vector2(300, 26)
+layout_mode = 2
+focus_mode = 0
+max_value = 1.0
+step = 0.02
+value = 1.0
+
+[node name="PauseMuteButton" type="Button" parent="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer" unique_id=1718492035]
+custom_minimum_size = Vector2(210, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_x2h8c")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_s5j7r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_s5j7r")
+text = "MUTE"
+
+[node name="OffsetLabel" type="Label" parent="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer" unique_id=249105837]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_font_sizes/font_size = 14
+text = "AUDIO OFFSET: 0ms (Bluetooth +)"
+horizontal_alignment = 1
+
+[node name="OffsetSlider" type="HSlider" parent="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer" unique_id=1583920471]
+custom_minimum_size = Vector2(300, 22)
+layout_mode = 2
+focus_mode = 0
+min_value = -250.0
+max_value = 250.0
+step = 10.0
+
+[node name="KeybindsLabel" type="Label" parent="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer" unique_id=905182746]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.25, 0.3, 1)
+theme_override_font_sizes/font_size = 13
+text = "KEYBINDS (CLICK TO REBIND)"
+horizontal_alignment = 1
+
+[node name="KeybindsGrid" type="GridContainer" parent="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer" unique_id=1392847501]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="BindLane0Button" type="Button" parent="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer/KeybindsGrid" unique_id=518394027]
+custom_minimum_size = Vector2(185, 34)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_x2h8c")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_s5j7r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_s5j7r")
+
+[node name="BindLane1Button" type="Button" parent="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer/KeybindsGrid" unique_id=1847302951]
+custom_minimum_size = Vector2(185, 34)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_x2h8c")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_s5j7r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_s5j7r")
+
+[node name="BindCrankButton" type="Button" parent="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer/KeybindsGrid" unique_id=392058174]
+custom_minimum_size = Vector2(185, 34)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_x2h8c")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_s5j7r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_s5j7r")
+
+[node name="BindInnocentButton" type="Button" parent="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer/KeybindsGrid" unique_id=1629483075]
+custom_minimum_size = Vector2(185, 34)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_x2h8c")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_s5j7r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_s5j7r")
+
+[node name="PauseResumeButton" type="Button" parent="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer" unique_id=740295816]
+custom_minimum_size = Vector2(210, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_x2h8c")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_s5j7r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_s5j7r")
+text = "RESUME"
+
+[node name="PauseRestartButton" type="Button" parent="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer" unique_id=1958204731]
+custom_minimum_size = Vector2(210, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_x2h8c")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_s5j7r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_s5j7r")
+text = "RESTART"
+
+[node name="PauseTitleButton" type="Button" parent="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer" unique_id=481920573]
+custom_minimum_size = Vector2(210, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_x2h8c")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_s5j7r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_s5j7r")
+text = "TITLE MENU"
+
+[node name="FailOverlay" type="ColorRect" parent="CanvasLayer" unique_id=1364920815]
+visible = false
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="FailCard" type="TextureRect" parent="CanvasLayer/FailOverlay" unique_id=829405173]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -220.0
+offset_right = 330.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_k2t6v")
+expand_mode = 1
+
+[node name="FailRetryButton" type="Button" parent="CanvasLayer/FailOverlay/FailCard" unique_id=1792048361]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 286.0
+offset_right = 608.0
+offset_bottom = 394.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_b8k4m")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t9r2x")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h3p7v")
+theme_override_styles/focus = SubResource("StyleBoxFlat_b8k4m")
+
+[connection signal="pressed" from="CanvasLayer/TitleOverlay/StartButton" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="CanvasLayer/TitleOverlay/AlbumShoutoutButton" to="." method="_on_album_shoutout_pressed"]
+[connection signal="pressed" from="CanvasLayer/TitleOverlay/DifficultyPanel/VBoxContainer/ButtonsRow/EasyButton" to="." method="_on_difficulty_selected" binds= [0]]
+[connection signal="pressed" from="CanvasLayer/TitleOverlay/DifficultyPanel/VBoxContainer/ButtonsRow/NormalButton" to="." method="_on_difficulty_selected" binds= [1]]
+[connection signal="pressed" from="CanvasLayer/TitleOverlay/DifficultyPanel/VBoxContainer/ButtonsRow/HardButton" to="." method="_on_difficulty_selected" binds= [2]]
+[connection signal="pressed" from="CanvasLayer/EndingOverlay/ReplayButton" to="." method="_on_replay_pressed"]
+[connection signal="pressed" from="CanvasLayer/OstShoutoutPopup/VBoxContainer/LinkButton" to="." method="_on_ost_link_pressed"]
+[connection signal="pressed" from="CanvasLayer/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="value_changed" from="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer/VolumeSlider" to="." method="_on_volume_slider_changed"]
+[connection signal="pressed" from="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer/PauseMuteButton" to="." method="_on_pause_mute_pressed"]
+[connection signal="value_changed" from="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer/OffsetSlider" to="." method="_on_offset_slider_changed"]
+[connection signal="pressed" from="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer/KeybindsGrid/BindLane0Button" to="." method="_on_bind_button_pressed" binds= ["lane0"]]
+[connection signal="pressed" from="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer/KeybindsGrid/BindLane1Button" to="." method="_on_bind_button_pressed" binds= ["lane1"]]
+[connection signal="pressed" from="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer/KeybindsGrid/BindCrankButton" to="." method="_on_bind_button_pressed" binds= ["crank"]]
+[connection signal="pressed" from="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer/KeybindsGrid/BindInnocentButton" to="." method="_on_bind_button_pressed" binds= ["innocent"]]
+[connection signal="pressed" from="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer/PauseResumeButton" to="." method="_on_pause_resume_pressed"]
+[connection signal="pressed" from="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer/PauseRestartButton" to="." method="_on_pause_restart_pressed"]
+[connection signal="pressed" from="CanvasLayer/PauseOverlay/PauseBox/VBoxContainer/PauseTitleButton" to="." method="_on_pause_title_pressed"]
+[connection signal="pressed" from="CanvasLayer/FailOverlay/FailCard/FailRetryButton" to="." method="_on_replay_pressed"]

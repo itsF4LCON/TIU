@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d31h7id3mtr3i"
+path="res://.godot/imported/im not build for this.mp3-864e515ddd43446608c622236177f654.mp3str"
+
+[deps]
+
+source_file="res://audio/im not build for this.mp3"
+dest_files=["res://.godot/imported/im not build for this.mp3-864e515ddd43446608c622236177f654.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

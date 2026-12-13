@@ -1,0 +1,234 @@
+[gd_scene format=3 uid="uid://bmvygq06pglp2"]
+
+[ext_resource type="Script" uid="uid://dd3axshov78t5" path="res://scripts/Basement.gd" id="1_k7m2p"]
+[ext_resource type="Script" uid="uid://btcn4rj7dyqgp" path="res://scripts/ShelfSurface.gd" id="2_x4n9q"]
+[ext_resource type="Script" uid="uid://bwj2uwgoyv8k" path="res://scripts/PropItem.gd" id="3_v8c3r"]
+[ext_resource type="Texture2D" uid="uid://di86d7fhaipai" path="res://art/basement_bg.png" id="4_m5q2w"]
+[ext_resource type="Texture2D" uid="uid://bfv0exh3x3ki8" path="res://art/kid_idle.png" id="5_p9t4k"]
+[ext_resource type="Texture2D" uid="uid://dn3s1ednjuqrr" path="res://art/amp.png" id="6_r3w8n"]
+[ext_resource type="Texture2D" uid="uid://dsa2rld687wkv" path="res://art/lamp.png" id="7_h6j2c"]
+[ext_resource type="Texture2D" uid="uid://b5w6gewks61ij" path="res://art/prop_vase.png" id="8_f2y7m"]
+[ext_resource type="Texture2D" uid="uid://ca0vu733oiju" path="res://art/prop_plant.png" id="9_d8b4x"]
+[ext_resource type="Texture2D" uid="uid://bhyhw23dwxkq5" path="res://art/prop_books.png" id="10_n4k9s"]
+[ext_resource type="Texture2D" uid="uid://brtrm54nlhyxc" path="res://art/prop_debris.png" id="11_w6q3t"]
+[ext_resource type="Texture2D" uid="uid://do3vben27686n" path="res://art/explosion.png" id="12_j8v5p"]
+[ext_resource type="Texture2D" uid="uid://csd7f8tsiheq5" path="res://art/kid_playing.png" id="13_b5c9r"]
+[ext_resource type="Texture2D" uid="uid://d2ntycnsj34ac" path="res://art/kid_innocent.png" id="14_e2m8k"]
+[ext_resource type="Texture2D" uid="uid://dh0ejleu1lhbg" path="res://art/prop_vase_broken.png" id="15_g7x4q"]
+[ext_resource type="Texture2D" uid="uid://cnx2vgq1pgh3g" path="res://art/prop_plant_broken.png" id="16_t3w6n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q4m7x"]
+size = Vector2(1400, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k9n2v"]
+size = Vector2(30.4, 35.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w3p8c"]
+size = Vector2(30.4, 35.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r7t5m"]
+size = Vector2(30.4, 35.2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x8c4p"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+
+[node name="Basement" type="Node2D" unique_id=412893411]
+script = ExtResource("1_k7m2p")
+kid_idle_texture = ExtResource("5_p9t4k")
+kid_playing_texture = ExtResource("13_b5c9r")
+kid_innocent_texture = ExtResource("14_e2m8k")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1847295103]
+position = Vector2(512, 288)
+
+[node name="StaticBackgrounds" type="Node2D" parent="." unique_id=927461538]
+
+[node name="BasementBg" type="Sprite2D" parent="StaticBackgrounds" unique_id=304819265]
+position = Vector2(512, 288)
+texture = ExtResource("4_m5q2w")
+
+[node name="BasementFloor" type="StaticBody2D" parent="." unique_id=1629384712]
+position = Vector2(512, 572)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BasementFloor" unique_id=748291046]
+shape = SubResource("RectangleShape2D_q4m7x")
+
+[node name="BasementShelf" type="Node2D" parent="." unique_id=2038471925]
+position = Vector2(230, 448)
+script = ExtResource("2_x4n9q")
+drop_group = "notch_6"
+
+[node name="PropVaseLeft" type="Node2D" parent="BasementShelf" unique_id=618492037]
+position = Vector2(0, -22)
+script = ExtResource("3_v8c3r")
+broken_texture = ExtResource("15_g7x4q")
+drop_group = "notch_4"
+
+[node name="FallingBody" type="RigidBody2D" parent="BasementShelf/PropVaseLeft" unique_id=1395826401]
+collision_layer = 2
+gravity_scale = 1.25
+freeze = true
+contact_monitor = true
+max_contacts_reported = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BasementShelf/PropVaseLeft/FallingBody" unique_id=482910374]
+shape = SubResource("RectangleShape2D_k9n2v")
+disabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="BasementShelf/PropVaseLeft/FallingBody" unique_id=1753829460]
+texture = ExtResource("8_f2y7m")
+
+[node name="Debris" type="Node2D" parent="BasementShelf/PropVaseLeft" unique_id=859204173]
+
+[node name="Piece1" type="Sprite2D" parent="BasementShelf/PropVaseLeft/Debris" unique_id=1264938502]
+visible = false
+texture = ExtResource("11_w6q3t")
+
+[node name="Piece2" type="Sprite2D" parent="BasementShelf/PropVaseLeft/Debris" unique_id=391746285]
+visible = false
+texture = ExtResource("11_w6q3t")
+
+[node name="Piece3" type="Sprite2D" parent="BasementShelf/PropVaseLeft/Debris" unique_id=1948273610]
+visible = false
+texture = ExtResource("11_w6q3t")
+
+[node name="BasementShelfCenter" type="Node2D" parent="." unique_id=506183924]
+position = Vector2(488, 188)
+script = ExtResource("2_x4n9q")
+drop_group = "notch_6"
+
+[node name="PropPlant" type="Node2D" parent="BasementShelfCenter" unique_id=1472930581]
+position = Vector2(0, -22)
+script = ExtResource("3_v8c3r")
+broken_texture = ExtResource("16_t3w6n")
+drop_group = "notch_5"
+
+[node name="FallingBody" type="RigidBody2D" parent="BasementShelfCenter/PropPlant" unique_id=283947165]
+collision_layer = 2
+gravity_scale = 1.25
+freeze = true
+contact_monitor = true
+max_contacts_reported = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BasementShelfCenter/PropPlant/FallingBody" unique_id=1604829371]
+shape = SubResource("RectangleShape2D_w3p8c")
+disabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="BasementShelfCenter/PropPlant/FallingBody" unique_id=913847260]
+texture = ExtResource("9_d8b4x")
+
+[node name="Debris" type="Node2D" parent="BasementShelfCenter/PropPlant" unique_id=1182940573]
+
+[node name="Piece1" type="Sprite2D" parent="BasementShelfCenter/PropPlant/Debris" unique_id=649201837]
+visible = false
+texture = ExtResource("11_w6q3t")
+
+[node name="Piece2" type="Sprite2D" parent="BasementShelfCenter/PropPlant/Debris" unique_id=1827364950]
+visible = false
+texture = ExtResource("11_w6q3t")
+
+[node name="Piece3" type="Sprite2D" parent="BasementShelfCenter/PropPlant/Debris" unique_id=358192746]
+visible = false
+texture = ExtResource("11_w6q3t")
+
+[node name="BasementShelfRight" type="Node2D" parent="." unique_id=1539284017]
+position = Vector2(675, 290)
+script = ExtResource("2_x4n9q")
+drop_group = "notch_6"
+
+[node name="PropBooks" type="Node2D" parent="BasementShelfRight" unique_id=720491835]
+position = Vector2(-24, -22)
+script = ExtResource("3_v8c3r")
+breakable = false
+non_breakable_drop_distance = 270.0
+
+[node name="Sprite2D" type="Sprite2D" parent="BasementShelfRight/PropBooks" unique_id=2019483726]
+texture = ExtResource("10_n4k9s")
+
+[node name="PropVaseRight" type="Node2D" parent="BasementShelfRight" unique_id=468291053]
+position = Vector2(26, -22)
+script = ExtResource("3_v8c3r")
+broken_texture = ExtResource("15_g7x4q")
+
+[node name="FallingBody" type="RigidBody2D" parent="BasementShelfRight/PropVaseRight" unique_id=1340928574]
+collision_layer = 2
+gravity_scale = 1.25
+freeze = true
+contact_monitor = true
+max_contacts_reported = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BasementShelfRight/PropVaseRight/FallingBody" unique_id=891037462]
+shape = SubResource("RectangleShape2D_r7t5m")
+disabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="BasementShelfRight/PropVaseRight/FallingBody" unique_id=1684920315]
+texture = ExtResource("8_f2y7m")
+
+[node name="Debris" type="Node2D" parent="BasementShelfRight/PropVaseRight" unique_id=247193850]
+
+[node name="Piece1" type="Sprite2D" parent="BasementShelfRight/PropVaseRight/Debris" unique_id=1920483716]
+visible = false
+texture = ExtResource("11_w6q3t")
+
+[node name="Piece2" type="Sprite2D" parent="BasementShelfRight/PropVaseRight/Debris" unique_id=573920184]
+visible = false
+texture = ExtResource("11_w6q3t")
+
+[node name="Piece3" type="Sprite2D" parent="BasementShelfRight/PropVaseRight/Debris" unique_id=1408295731]
+visible = false
+texture = ExtResource("11_w6q3t")
+
+[node name="HangingLampPivot" type="Node2D" parent="." unique_id=804192735]
+position = Vector2(320, 4)
+
+[node name="LampSprite" type="Sprite2D" parent="HangingLampPivot" unique_id=1719384026]
+position = Vector2(0, 65)
+texture = ExtResource("7_h6j2c")
+
+[node name="Kid" type="Sprite2D" parent="." unique_id=639284105]
+position = Vector2(415, 507)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("5_p9t4k")
+
+[node name="AmpRoot" type="Node2D" parent="." unique_id=1294830517]
+position = Vector2(520, 520)
+
+[node name="AmpSprite" type="Sprite2D" parent="AmpRoot" unique_id=491827305]
+texture_filter = 1
+texture = ExtResource("6_r3w8n")
+vframes = 11
+
+[node name="FallingProps" type="Node2D" parent="." unique_id=1863920415]
+
+[node name="AmpExplosion" type="Sprite2D" parent="FallingProps" unique_id=950284713]
+visible = false
+z_index = 25
+texture_filter = 1
+position = Vector2(520, 472)
+scale = Vector2(2.6, 2.6)
+texture = ExtResource("12_j8v5p")
+hframes = 12
+
+[node name="YellPopup" type="Label" parent="." unique_id=1129483750]
+visible = false
+offset_left = 260.0
+offset_top = 108.0
+offset_right = 700.0
+offset_bottom = 172.0
+pivot_offset = Vector2(220, 32)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_x8c4p")
+text = "TURN IT DOWN!"
+horizontal_alignment = 1
+vertical_alignment = 1
